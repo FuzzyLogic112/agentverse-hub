@@ -132,22 +132,25 @@
   };
 
   function profile(resource) {
-    const openSource = resource.href.includes("github.com/");
+    const githubEntry = resource.href.includes("github.com/");
     const local = localTypes.has(resource.type) && resource.type !== "workflow" || ["n8n", "dify", "langflow", "flowise", "activepieces", "comfyui"].includes(resource.id);
     const health = healthIndex.get(resource.href);
-    const verified = healthData ? Boolean(health?.ok) : true;
+    const linkState = !healthData || !health ? "unverified" : health.ok ? "healthy" : "failed";
+    const verified = linkState === "healthy";
     const parts = {
-      source: openSource ? 25 : 10,
-      link: verified ? 20 : 0,
+      source: githubEntry ? 25 : 10,
+      link: linkState === "unverified" ? null : verified ? 20 : 0,
       install: resource.command ? 15 : 0,
       local: local ? 20 : 5,
       complete: resource.description && resource.tags.length >= 3 ? 20 : 10,
     };
-    const score = Object.values(parts).reduce((sum, value) => sum + value, 0);
+    const maxes = { source: 25, link: 20, install: 15, local: 20, complete: 20 };
+    const judged = Object.keys(parts).filter((key) => parts[key] !== null);
+    const score = Math.round(judged.reduce((sum, key) => sum + parts[key], 0) / judged.reduce((sum, key) => sum + maxes[key], 0) * 100);
     const platforms = platformByType[resource.type] || ["browser"];
     const deploy = resource.type === "api" ? "云端 API" : local ? "本地 / 自托管" : "浏览器资源";
     const auth = resource.type === "api" ? "通常需要密钥" : resource.type === "prompt" ? "通常不需要" : "视项目而定";
-    return { openSource, local, verified, parts, score, platforms, deploy, auth, simple: simpleTypes.has(resource.type), health };
+    return { githubEntry, local, verified, linkState, parts, score, platforms, deploy, auth, simple: simpleTypes.has(resource.type), health };
   }
 
   function markColor(type) { return typeMeta[type]?.color || "#1c1c1a"; }
@@ -186,11 +189,11 @@
 
   function matches(resource) {
     const info = profile(resource);
-    const text = [resource.title, resource.tagline, resource.description, resource.industry, resource.func, labels[resource.type], ...resource.tags, info.local ? "本地" : "云端", info.openSource ? "开源 开放源码" : ""].join(" ").toLowerCase();
+    const text = [resource.title, resource.tagline, resource.description, resource.industry, resource.func, labels[resource.type], ...resource.tags, info.local ? "本地" : "云端", info.githubEntry ? "GitHub" : ""].join(" ").toLowerCase();
     if (appState.type !== "all" && resource.type !== appState.type) return false;
     if (appState.industry !== "all" && resource.industry !== appState.industry) return false;
     if (appState.query && !text.includes(appState.query.toLowerCase())) return false;
-    if (appState.requirements.has("open") && !info.openSource) return false;
+    if (appState.requirements.has("open") && !info.githubEntry) return false;
     if (appState.requirements.has("local") && !info.local) return false;
     if (appState.requirements.has("install") && !resource.command) return false;
     if (appState.requirements.has("verified") && !info.verified) return false;
@@ -199,10 +202,9 @@
 
   function sortedResources() {
     const filtered = resources.filter(matches);
-    if (appState.sort === "trust") return filtered.sort((a, b) => profile(b).score - profile(a).score || b.heat - a.heat);
-    if (appState.sort === "heat") return filtered.sort((a, b) => b.heat - a.heat);
+    if (appState.sort === "rule") return filtered.sort((a, b) => profile(b).score - profile(a).score || a.title.localeCompare(b.title));
     if (appState.sort === "name") return filtered.sort((a, b) => a.title.localeCompare(b.title));
-    return filtered.sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || b.heat - a.heat);
+    return filtered.sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || profile(b).score - profile(a).score || a.title.localeCompare(b.title));
   }
 
   function environmentText(info) {
@@ -217,7 +219,7 @@
     return `<article class="resource-row" data-resource="${resource.id}">
       <div class="resource-main"><i class="resource-mark" style="--mark:${markColor(resource.type)}">${typeCode(resource.type)}</i><div class="resource-copy"><span><i></i>${labels[resource.type]} · ${resource.industry}</span><h3>${resource.title}</h3><p>${resource.tagline}</p></div></div>
       <div class="resource-env"><b>${environmentText(info)}</b><span>${info.deploy}</span></div>
-      <div class="trust-score"><b>${info.score}</b><span class="score-line"><i style="width:${info.score}%;--score-color:${info.score >= 80 ? "#426a52" : "#b9402d"}"></i></span></div>
+      <div class="rule-score"><b>${info.score}</b>${info.linkState === "unverified" ? `<small>链接未核验</small>` : ""}<span class="score-line"><i style="width:${info.score}%;--score-color:${info.score >= 80 ? "#426a52" : "#b9402d"}"></i></span></div>
       <div class="resource-actions"><button class="${inCompare ? "active" : ""}" type="button" data-compare="${resource.id}">${inCompare ? "已加入" : "对比"}</button><button class="${isSaved ? "active" : ""}" type="button" data-save-v2="${resource.id}">${isSaved ? "已收藏" : "收藏"}</button><button class="detail-button" type="button" data-detail-v2="${resource.id}">查看档案 →</button></div>
     </article>`;
   }
@@ -293,25 +295,25 @@
     const selected = compareIds.map(resourceById).filter(Boolean);
     if (!selected.length) { one("#compare-table-wrap").innerHTML = `<div class="empty-state"><b>对比台还是空的</b><p>先在资源索引中加入两到三个条目。</p></div>`; return; }
     const rows = [
-      ["资源门类", (r) => labels[r.type]], ["核心用途", (r) => r.tagline], ["可信度", (r) => `${profile(r).score} / 100`],
-      ["来源", (r) => profile(r).openSource ? "开放源码" : "官方网页 / 服务"], ["部署", (r) => profile(r).deploy],
+      ["资源门类", (r) => labels[r.type]], ["核心用途", (r) => r.tagline], ["规则分", (r) => `${profile(r).score} / 100${profile(r).linkState === "unverified" ? "（链接未核验）" : ""}`],
+      ["入口形态", (r) => profile(r).githubEntry ? "GitHub 仓库链接（未核验许可证）" : "其他项目或产品页面"], ["部署", (r) => profile(r).deploy],
       ["适用环境", (r) => environmentText(profile(r))], ["鉴权", (r) => profile(r).auth], ["安装入口", (r) => r.command || "网页直接使用"],
-      ["链接核验", (r) => profile(r).verified ? `可访问${profile(r).health?.status ? ` · HTTP ${profile(r).health.status}` : ""}` : "待复核"],
+      ["链接核验", (r) => profile(r).linkState === "healthy" ? `可访问${profile(r).health?.status ? ` · HTTP ${profile(r).health.status}` : ""}` : profile(r).linkState === "failed" ? "最近记录不可访问" : "链接未核验"],
     ];
     one("#compare-table-wrap").innerHTML = `<table class="decision-table"><thead><tr><th>维度</th>${selected.map((r) => `<th>${r.title}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, getter]) => `<tr><td>${label}</td>${selected.map((r) => `<td>${getter(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
 
   function scorePartsHtml(info) {
-    const labelsByPart = { source: "源码可审查", link: "官方入口", install: "接入说明", local: "本地能力", complete: "资料完整" };
-    return Object.entries(info.parts).map(([key, value]) => `<div><span>${labelsByPart[key]}</span><b>+${value}</b></div>`).join("");
+    const labelsByPart = { source: "入口形态", link: "链接核验", install: "接入说明", local: "本地能力（推断）", complete: "资料完整" };
+    return Object.entries(info.parts).map(([key, value]) => `<div><span>${labelsByPart[key]}</span><b>${value === null ? "链接未核验" : `+${value}`}</b></div>`).join("");
   }
 
   function showDetailV2(id) {
     const resource = resourceById(id);
     if (!resource) return;
     const info = profile(resource);
-    const checkedText = info.health?.checkedAt ? new Date(info.health.checkedAt).toLocaleDateString("zh-CN") : healthData?.generatedAt ? new Date(healthData.generatedAt).toLocaleDateString("zh-CN") : "待自动核验";
-    one("#detail-content").innerHTML = `<div class="detail-head" style="--detail-color:${markColor(resource.type)}"><span>${labels[resource.type]} / TRUST ${info.score}</span><h2>${resource.title}</h2><p>${resource.tagline}</p></div><div class="detail-body"><p>${resource.description}</p><div class="detail-facts"><div><span>行业</span><b>${resource.industry}</b></div><div><span>部署</span><b>${info.deploy}</b></div><div><span>源码</span><b>${info.openSource ? "可审查" : "未公开 / 不适用"}</b></div><div><span>最近核验</span><b>${checkedText}</b></div></div><div class="score-breakdown"><b>可信度拆分 · ${info.score}/100</b><div class="score-parts">${scorePartsHtml(info)}</div></div>${resource.command ? `<div class="detail-command"><code>${resource.command}</code><button type="button" data-copy="${encodeURIComponent(resource.command)}">复制命令</button></div>` : ""}<div class="detail-actions"><a href="${resource.href}" target="_blank" rel="noopener noreferrer">访问官方入口 →</a><button type="button" data-save-v2="${resource.id}">${savedIds.has(resource.id) ? "取消收藏" : "加入收藏"}</button><button type="button" data-compare="${resource.id}">${compareIds.includes(resource.id) ? "移出对比" : "加入对比"}</button></div></div>`;
+    const checkedText = info.linkState === "unverified" ? "链接未核验" : info.health?.checkedAt ? new Date(info.health.checkedAt).toLocaleDateString("zh-CN") : healthData?.generatedAt ? new Date(healthData.generatedAt).toLocaleDateString("zh-CN") : "待自动核验";
+    one("#detail-content").innerHTML = `<div class="detail-head" style="--detail-color:${markColor(resource.type)}"><span>${labels[resource.type]} / 规则分 ${info.score}${info.linkState === "unverified" ? " · 链接未核验" : ""}</span><h2>${resource.title}</h2><p>${resource.tagline}</p></div><div class="detail-body"><p>${resource.description}</p><div class="detail-facts"><div><span>行业</span><b>${resource.industry}</b></div><div><span>部署</span><b>${info.deploy}</b></div><div><span>入口形态</span><b>${info.githubEntry ? "GitHub 仓库链接（未核验许可证）" : "其他项目或产品页面"}</b></div><div><span>最近核验</span><b>${checkedText}</b></div></div><div class="score-breakdown"><b>规则分拆分 · ${info.score}/100</b><div class="score-parts">${scorePartsHtml(info)}</div></div>${resource.command ? `<div class="detail-command"><code>${resource.command}</code><button type="button" data-copy="${encodeURIComponent(resource.command)}">复制命令</button></div>` : ""}<div class="detail-actions"><a href="${resource.href}" target="_blank" rel="noopener noreferrer">访问项目链接 →</a><button type="button" data-save-v2="${resource.id}">${savedIds.has(resource.id) ? "取消收藏" : "加入收藏"}</button><button type="button" data-compare="${resource.id}">${compareIds.includes(resource.id) ? "移出对比" : "加入对比"}</button></div></div>`;
     openDialog("detail-dialog");
   }
 
@@ -342,11 +344,11 @@
 
   function candidateScore(resource, config, platform, constraints) {
     const info = profile(resource);
-    let score = Math.round(info.score * .35 + resource.heat * .2);
+    let score = Math.round(info.score * .35);
     if (resource.industry === config.industry) score += 12;
     if (resource.func === config.func) score += 10;
     if (info.platforms.includes(platform)) score += 15;
-    if (constraints.has("open") && info.openSource) score += 12;
+    if (constraints.has("open") && info.githubEntry) score += 12;
     if (constraints.has("local") && info.local) score += 12;
     if (constraints.has("simple") && info.simple) score += 10;
     if (constraints.has("verified") && info.verified) score += 10;
@@ -376,14 +378,14 @@
     const stackResources = activeStack.resources.map(resourceById).filter(Boolean);
     const layers = stackResources.map((resource, index) => {
       const options = resources.filter((item) => item.type === resource.type).sort((a, b) => profile(b).score - profile(a).score);
-      return `<div class="stack-layer"><span>0${index + 1}</span><div class="stack-layer-name"><i style="--layer-color:${markColor(resource.type)}">${typeCode(resource.type)}</i><b>${resource.title}</b></div><p>${config.reason[index]}。可信度 ${profile(resource).score}，主要环境：${environmentText(profile(resource))}。</p><select data-layer-index="${index}" aria-label="替换 ${resource.title}">${options.map((item) => `<option value="${item.id}" ${item.id === resource.id ? "selected" : ""}>替换为 ${item.title}</option>`).join("")}</select></div>`;
+      return `<div class="stack-layer"><span>0${index + 1}</span><div class="stack-layer-name"><i style="--layer-color:${markColor(resource.type)}">${typeCode(resource.type)}</i><b>${resource.title}</b></div><p>${config.reason[index]}。规则分 ${profile(resource).score}，主要环境：${environmentText(profile(resource))}。</p><select data-layer-index="${index}" aria-label="替换 ${resource.title}">${options.map((item) => `<option value="${item.id}" ${item.id === resource.id ? "selected" : ""}>替换为 ${item.title}</option>`).join("")}</select></div>`;
     }).join("");
-    one("#stack-output").innerHTML = `<div class="stack-result-head"><div><span>STACK / ${new Date().toLocaleDateString("zh-CN")}</span><h3>${activeStack.title}</h3></div><div class="stack-match"><span>综合匹配</span><b>${activeStack.match}</b></div></div><div class="stack-layers">${layers}</div><div class="stack-warnings"><b>采用前提示：</b> ${stackWarnings(stackResources, activeStack.platform)}</div><div class="stack-actions"><button type="button" data-stack-action="copy">复制 Markdown</button><button type="button" data-stack-action="json">导出 JSON</button><button class="primary" type="button" data-stack-action="save">保存这套栈</button></div>`;
+    one("#stack-output").innerHTML = `<div class="stack-result-head"><div><span>STACK / ${new Date().toLocaleDateString("zh-CN")}</span><h3>${activeStack.title}</h3></div><div class="stack-match"><span>匹配分（启发式）</span><b>${activeStack.match}</b></div></div><div class="stack-layers">${layers}</div><div class="stack-warnings"><b>采用前提示：</b> ${stackWarnings(stackResources, activeStack.platform)}</div><div class="stack-actions"><button type="button" data-stack-action="copy">复制 Markdown</button><button type="button" data-stack-action="json">导出 JSON</button><button class="primary" type="button" data-stack-action="save">保存这套栈</button></div>`;
   }
 
   function stackMarkdown(stack = activeStack) {
     const config = goalConfig[stack.goal];
-    return `# ${stack.title}\n\n- 运行环境：${stack.platform}\n- 综合匹配：${stack.match}/100\n- 生成日期：${new Date(stack.createdAt).toLocaleDateString("zh-CN")}\n\n${stack.resources.map((id, index) => { const r = resourceById(id); return `${index + 1}. **${r.title}**（${labels[r.type]}）— ${config.reason[index]}\n   - ${r.href}`; }).join("\n")}`;
+    return `# ${stack.title}\n\n- 运行环境：${stack.platform}\n- 匹配分（启发式）：${stack.match}/100\n- 生成日期：${new Date(stack.createdAt).toLocaleDateString("zh-CN")}\n\n${stack.resources.map((id, index) => { const r = resourceById(id); return `${index + 1}. **${r.title}**（${labels[r.type]}）— ${config.reason[index]}\n   - ${r.href}`; }).join("\n")}`;
   }
 
   function saveActiveStack() {
@@ -402,7 +404,7 @@
 
   function downloadJson() {
     if (!activeStack) return;
-    const detail = { ...activeStack, resources: activeStack.resources.map((id) => { const r = resourceById(id); return { id: r.id, title: r.title, type: r.type, url: r.href, trust: profile(r).score }; }) };
+    const detail = { ...activeStack, resources: activeStack.resources.map((id) => { const r = resourceById(id); return { id: r.id, title: r.title, type: r.type, url: r.href, ruleScore: profile(r).score, linkState: profile(r).linkState }; }) };
     const blob = new Blob([JSON.stringify(detail, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
@@ -414,7 +416,7 @@
   }
 
   const collections = [
-    { no: "01", goal: "dev", title: "可审查的软件交付栈", desc: "从需求拆解、代码修改到浏览器验证和质量回归，默认优先开放源码与本地执行。", ids: ["superpowers", "codex-cli", "playwright-mcp", "promptfoo"] },
+    { no: "01", goal: "dev", title: "可审查的软件交付栈", desc: "从需求拆解、代码修改到浏览器验证和质量回归，默认优先 GitHub 入口与本地执行。", ids: ["superpowers", "codex-cli", "playwright-mcp", "promptfoo"] },
     { no: "02", goal: "research", title: "持续行业研究雷达", desc: "连接外部信息、保存证据、交叉研判，再按周期生成一份结构化简报。", ids: ["mcp-servers", "llamaindex", "smolagents", "n8n"] },
     { no: "03", goal: "knowledge", title: "私有知识问答底座", desc: "用本地模型与自托管检索减少数据外发，并给检索质量保留独立评测位置。", ids: ["ollama", "qdrant", "agents-sdk", "phoenix"] },
   ];
@@ -485,17 +487,21 @@
       const percent = summary.total ? Math.round(summary.healthy / summary.total * 100) : 0;
       one("#verified-total").textContent = `${percent}%`;
       one("#health-label").textContent = `公开验链记录 · ${summary.healthy}/${summary.total} 可访问`;
-      one("#health-summary").textContent = `${percent}% 的官方入口在最近一次核验中可访问`;
+      one("#health-summary").textContent = `${percent}% 的条目链接在最近一次记录中可访问（当时状态）`;
       one("#health-bar").style.width = `${percent}%`;
       one("#last-checked").textContent = new Date(healthData.generatedAt).toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
       one("#healthy-links").textContent = summary.healthy;
       one("#failed-links").textContent = summary.failed;
       renderResources(false);
       renderEditorPicks();
+      renderCompareTable();
     } catch {
       one("#verified-total").textContent = "待更新";
       one("#health-label").textContent = "核验记录暂时不可用";
-      one("#health-summary").textContent = "自动验链记录暂时不可用";
+      one("#health-summary").textContent = "自动验链记录暂时不可用，链接未核验";
+      renderResources(false);
+      renderEditorPicks();
+      renderCompareTable();
     }
   }
 

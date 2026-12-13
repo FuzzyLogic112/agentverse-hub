@@ -285,7 +285,7 @@ const flows = {
     title: "行业洞察雷达", time: "预计节省 1.5d / 次", summary: "把多来源信息加工成有证据、有判断、可追踪的决策简报。",
     steps: [
       ["MC", "MCP", "聚合多源数据", "抓取新闻、论文与行业数据", "#b6d8ff"],
-      ["WF", "Workflow", "清洗与去重", "统一字段、时间与来源可信度", "#f1d67d"],
+      ["WF", "Workflow", "清洗与去重", "统一字段、时间与来源", "#f1d67d"],
       ["AG", "Agent", "交叉研判", "寻找共识、冲突和弱信号", "#72dec4"],
       ["PR", "Prompt", "生成决策简报", "以结论、证据和行动项交付", "#ffbd82"],
     ],
@@ -329,7 +329,6 @@ function resourceCard(resource) {
       <p class="description">${resource.description}</p>
       <div class="card-tags">${resource.tags.slice(0, 3).map((tag) => `<span>${tag}</span>`).join("")}</div>
       <div class="card-bottom">
-        <span class="card-score"><span>✦</span> 热度 ${resource.heat}</span>
         <button class="card-detail" type="button" data-detail="${resource.id}">快速了解 ↗</button>
       </div>
     </article>`;
@@ -385,11 +384,10 @@ function showDetail(id) {
       <div class="detail-meta">
         <div><span>行业</span><b>${resource.industry}</b></div>
         <div><span>功能</span><b>${resource.func}</b></div>
-        <div><span>社区热度</span><b>${resource.heat} / 100</b></div>
       </div>
       ${resource.command ? `<div class="command-box"><code>${resource.command}</code><button type="button" data-copy-command>复制</button></div>` : ""}
       <div class="detail-actions">
-        <a href="${resource.href}" target="_blank" rel="noopener noreferrer">访问官方项目 ↗</a>
+        <a href="${resource.href}" target="_blank" rel="noopener noreferrer">访问项目链接 ↗</a>
         <button type="button" data-save="${resource.id}">${saved.has(resource.id) ? "已收藏" : "加入收藏"}</button>
       </div>
     </div>`;
@@ -492,11 +490,10 @@ function renderRanking(key = "rising") {
   const list = rankSets[key].map((id) => resources.find((resource) => resource.id === id));
   $("#ranking-list").innerHTML = list.map((resource, index) => {
     const meta = typeMeta[resource.type];
-    const delta = Math.max(9, resource.heat - 64 - index * 2);
     return `<a class="rank-item" href="${resource.href}" target="_blank" rel="noopener noreferrer">
       <span class="rank-number">0${index + 1}</span><span class="rank-icon" style="--rank-color:${meta.color}">${meta.code}</span>
       <span class="rank-name"><b>${resource.title}</b><span>${resource.tagline}</span></span>
-      <span class="rank-type">${meta.label}</span><span class="rank-trend">↗ ${delta}%</span>
+      <span class="rank-type">${meta.label}</span>
     </a>`;
   }).join("");
   $$(".ranking-tabs button").forEach((button) => {

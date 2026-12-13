@@ -1,25 +1,62 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-09-09",
+  "version": "2.1",
+  "updatedAt": "2026-12-13",
   "score": {
+    "name": "规则分",
     "total": 100,
+    "note": "只衡量入口形态与资料完整度，不是安全审计、质量评测或采购推荐。链接未核验时链接项不计入分母，规则分=已判定得分/已判定满分*100（四舍五入），界面标注链接未核验。",
     "factors": [
-      { "id": "source", "label": "来源透明", "max": 25, "rule": "开源项目 25 分；非开源官方入口 10 分" },
-      { "id": "link", "label": "链接核验", "max": 20, "rule": "最近一次自动验链可访问得 20 分" },
-      { "id": "install", "label": "可执行入口", "max": 15, "rule": "提供可复制的安装或启动命令得 15 分" },
-      { "id": "ownership", "label": "数据掌控", "max": 20, "rule": "支持本地或自托管得 20 分；云服务得 5 分" },
-      { "id": "completeness", "label": "资料完整", "max": 20, "rule": "具备标签、场景、摘要与适配信息得 20 分，否则 10 分" }
+      {
+        "id": "source",
+        "label": "入口形态",
+        "max": 25,
+        "rule": "链接含 github.com/ 得 25 分；其他项目或产品页面 10 分。GitHub 链接不等于已核验开源许可证或官方身份"
+      },
+      {
+        "id": "link",
+        "label": "链接核验",
+        "max": 20,
+        "rule": "三态：healthy（最近记录可访问）20 分；failed（最近记录不可访问）0 分；unverified（健康数据未加载、加载失败或无该条记录）不计入分母并标注链接未核验"
+      },
+      {
+        "id": "install",
+        "label": "可执行入口",
+        "max": 15,
+        "rule": "提供安装或启动命令得 15 分，否则 0 分"
+      },
+      {
+        "id": "ownership",
+        "label": "本地能力",
+        "max": 20,
+        "rule": "按门类与白名单推断可本地或自托管得 20 分，否则 5 分；类型推断，非逐条实测"
+      },
+      {
+        "id": "completeness",
+        "label": "资料完整",
+        "max": 20,
+        "rule": "有描述且标签不少于 3 个得 20 分，否则 10 分"
+      }
     ]
+  },
+  "candidateScore": {
+    "name": "匹配分（启发式）",
+    "rule": "round(规则分*0.35) + 行业匹配12 + 功能匹配10 + 平台匹配15 + 约束加分（GitHub入口12/本地推断12/上手简单10/链接healthy10，仅在选中对应约束且满足时）；技术栈综合匹配为各层平均，四舍五入并封顶96。不是实测兼容性",
+    "heat": "heat 为历史数据字段，逻辑零使用：不参与排序、匹配分或界面"
+  },
+  "export": {
+    "breakingChange": "导出 JSON 的 trust 字段已改为 ruleScore，并新增 linkState（healthy/failed/unverified）"
   },
   "linkHealth": {
     "schedule": "Weekly, Monday 03:17 UTC",
     "rule": "HEAD first, GET fallback; HTTP 2xx and 3xx are reachable",
-    "data": "health.json"
+    "data": "health.json",
+    "note": "记录当时的状态，不是实时状态"
   },
   "principles": [
     "排名不接受付费购买",
     "评分规则公开且可复算",
-    "失效入口保留异常标记，等待人工复核",
+    "条目未逐条核验官方身份与许可证",
+    "失效链接保留异常标记，等待人工复核",
     "收藏与技术栈只保存在使用者浏览器"
   ]
 }

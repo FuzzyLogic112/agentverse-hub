@@ -194,7 +194,7 @@
       command,
       tags: tags.split(","),
       heat: 78 + (index * 7) % 20,
-      description: `${tagline}。条目指向项目或产品的官方入口，可用于方案调研、接入验证与技术选型。`,
+      description: `${tagline}。条目链接指向项目或产品页面；本站未核验其官方身份与许可证，可用于方案调研、接入验证与技术选型。`,
     }));
 
   resources.push(...additions);

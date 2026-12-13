@@ -179,8 +179,9 @@ p { line-height: 1.75; }
 .resource-env b, .resource-env span { display: block; }
 .resource-env b { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
 .resource-env span { margin-top: 4px; color: #999; font-size: 9px; }
-.trust-score { align-self: end; min-width: 78px; text-align: right; }
-.trust-score > b { color: var(--orange); font-size: 26px; font-weight: 500; }
+.rule-score { align-self: end; min-width: 78px; text-align: right; }
+.rule-score > b { color: var(--orange); font-size: 26px; font-weight: 500; }
+.rule-score > small { display: block; margin-top: 2px; color: #999; font-size: 9px; }
 .score-line { width: 78px; height: 3px; display: block; margin-top: 5px; overflow: hidden; background: #ddd; border-radius: 999px; }
 .score-line i { display: block; height: 100%; background: var(--score-color); }
 .resource-actions { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr 1.45fr; gap: 8px; }
@@ -258,14 +259,14 @@ p { line-height: 1.75; }
 .matrix-legend i { width: 8px; height: 8px; display: inline-block; margin-right: 6px; border-radius: 50%; }
 
 /* Trust cards */
-.trust { background: #fff; }
-.trust-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 16px; }
-.trust-grid article { min-height: 460px; padding: 34px; border-radius: 25px; }
+.rules { background: #fff; }
+.rules-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 16px; }
+.rules-grid article { min-height: 460px; padding: 34px; border-radius: 25px; }
 .score-card { color: #fff; background: linear-gradient(145deg, #ff7620, #ff5900); }
 .score-demo { display: flex; align-items: baseline; }
 .score-demo b { font-size: 76px; font-weight: 300; letter-spacing: -.07em; }
 .score-demo span { margin-left: 8px; color: rgba(255,255,255,.7); }
-.trust-grid h3 { margin: 24px 0; font-size: 30px; font-weight: 500; letter-spacing: -.04em; line-height: 1.25; }
+.rules-grid h3 { margin: 24px 0; font-size: 30px; font-weight: 500; letter-spacing: -.04em; line-height: 1.25; }
 .score-card ul { margin: 0; padding: 0; list-style: none; }
 .score-card li { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.25); font-size: 11px; }
 .health-card { background: var(--blue); }
@@ -394,7 +395,7 @@ dialog::backdrop { background: rgba(0,0,0,.5); backdrop-filter: blur(6px); }
   .resource-list { grid-template-columns: 1fr; }
   .stack-layer { grid-template-columns: 20px minmax(150px,.8fr) minmax(180px,1fr); }
   .stack-layer select { grid-column: 2/-1; }
-  .trust-grid { grid-template-columns: 1fr 1fr; }
+  .rules-grid { grid-template-columns: 1fr 1fr; }
   .principles-card { grid-column: 1/-1; min-height: 330px !important; }
 }
 
@@ -470,8 +471,8 @@ dialog::backdrop { background: rgba(0,0,0,.5); backdrop-filter: blur(6px); }
   .stack-layer > p, .stack-layer select { grid-column: 2/-1; }
   .stack-actions { flex-wrap: wrap; }
   .matrix-wrap { border-radius: 16px; }
-  .trust-grid { grid-template-columns: 1fr; }
-  .trust-grid article, .principles-card { grid-column: auto; min-height: 390px !important; padding: 27px; border-radius: 20px; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .rules-grid article, .principles-card { grid-column: auto; min-height: 390px !important; padding: 27px; border-radius: 20px; }
   .health-card dl { grid-template-columns: 1fr; }
   .health-card dl div, .health-card dl div:first-child { padding: 11px 0; border-left: 0; border-top: 1px solid rgba(61,102,150,.18); }
   .collection-grid { grid-template-columns: 1fr; }
@@ -499,7 +500,7 @@ dialog::backdrop { background: rgba(0,0,0,.5); backdrop-filter: blur(6px); }
   .category-ledger { grid-template-columns: 1fr 1fr; }
   .category-item { min-height: 138px; }
   .resource-env b { max-width: 150px; }
-  .trust-score { min-width: 64px; }
+  .rule-score { min-width: 64px; }
   .score-line { width: 64px; }
   .footer-nav { grid-template-columns: 1fr 1fr; }
   .footer-bottom { flex-wrap: wrap; }
