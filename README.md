@@ -59,9 +59,9 @@ round(规则分 × 0.35)
 
 ## 链接健康
 
-- 仓库内只有一个 GitHub Actions workflow：`.github/workflows/verify-resources.yml`，每周一 03:17 UTC 定时 + 手动触发；GitHub 定时可能延迟，不承诺准点。它只刷新链接健康记录，不是代码测试 CI。
-- 方法：`scripts/verify-links.mjs` 对每个唯一链接先 HEAD、失败再 GET（跟随重定向、单请求 15 秒超时），HTTP 2xx/3xx 记为可访问；数据变化时自动提交 `data/health.json`。
-- 最近记录生成于 2026-12-07T13:41:54.977Z：215/215 个唯一链接在当时记为可访问。**这是记录当时的状态，不是实时状态**，也不证明链接现在仍可访问。
+- 仓库内只有一个 GitHub Actions workflow：`.github/workflows/verify-resources.yml`，计划每周一 03:17 UTC（11:17 北京时间）定时运行，也可手动触发；实际运行可能延迟、失败或未产生提交，不承诺准点，也不保证每周必有新记录。它只刷新链接健康记录，不是代码测试 CI。
+- 方法：`scripts/verify-links.mjs` 对每个唯一链接先 HEAD、失败再 GET（跟随重定向、单请求 15 秒超时），最终 HTTP 2xx/3xx 记为可访问；响应正文不做内容核验。数据变化且 workflow 成功时，只自动提交 `data/health.json`。
+- 最近一次记录不要看本文的静态数字：以 [`data/health.json`](./data/health.json) 的 `generatedAt`、`summary`（`total` / `healthy` / `failed`）和各链接的 `checkedAt` / `status` 为准，页面也动态读取同一文件。**这是记录当时的状态，不是实时状态**；HTTP 200 只表示当时请求得到该响应，不证明链接现在仍可访问，也不证明页面内容正确、项目可用、安全或活跃。
 
 ## 本地预览
 
