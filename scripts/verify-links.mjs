@@ -70,7 +70,7 @@ const orderedLinks = Object.fromEntries(links.map((url) => [url, results.get(url
 const healthy = Object.values(orderedLinks).filter((entry) => entry.ok).length;
 const payload = {
   generatedAt: new Date().toISOString(),
-  methodology: "Each official entry is requested with HEAD, then GET on failure. HTTP 2xx/3xx is considered reachable.",
+  methodology: "Each indexed entry link is requested with HEAD, then GET on failure. HTTP 2xx/3xx is considered reachable; response bodies are not checked, and reachability does not verify official identity, license, content, safety, or availability.",
   summary: { total: links.length, healthy, failed: links.length - healthy },
   links: orderedLinks,
 };
