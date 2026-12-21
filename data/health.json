@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T19:29:57.027Z",
-  "methodology": "Each official entry is requested with HEAD, then GET on failure. HTTP 2xx/3xx is considered reachable.",
+  "generatedAt": "2026-12-21T10:46:46.580Z",
+  "methodology": "Each indexed entry link is requested with HEAD, then GET on failure. HTTP 2xx/3xx is considered reachable; response bodies are not checked, and reachability does not verify official identity, license, content, safety, or availability.",
   "summary": {
     "total": 215,
     "healthy": 215,
@@ -10,1292 +10,1292 @@
     "https://agentskills.io/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 307,
-      "checkedAt": "2026-12-14T19:29:40.719Z"
+      "latencyMs": 348,
+      "checkedAt": "2026-12-21T10:46:19.083Z"
     },
     "https://ai.google.dev/gemini-api/docs": {
       "ok": true,
       "status": 200,
-      "latencyMs": 613,
-      "checkedAt": "2026-12-14T19:29:41.026Z"
+      "latencyMs": 652,
+      "checkedAt": "2026-12-21T10:46:19.390Z"
     },
     "https://api-docs.deepseek.com/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 543,
-      "checkedAt": "2026-12-14T19:29:40.955Z"
+      "latencyMs": 213,
+      "checkedAt": "2026-12-21T10:46:18.951Z"
     },
     "https://console.groq.com/docs/overview": {
       "ok": true,
       "status": 200,
-      "latencyMs": 226,
-      "checkedAt": "2026-12-14T19:29:40.642Z"
+      "latencyMs": 90,
+      "checkedAt": "2026-12-21T10:46:18.830Z"
     },
     "https://docs.anthropic.com/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 504,
-      "checkedAt": "2026-12-14T19:29:40.923Z"
+      "latencyMs": 414,
+      "checkedAt": "2026-12-21T10:46:19.155Z"
     },
     "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview": {
       "ok": true,
       "status": 200,
-      "latencyMs": 211,
-      "checkedAt": "2026-12-14T19:29:40.630Z"
+      "latencyMs": 173,
+      "checkedAt": "2026-12-21T10:46:18.916Z"
     },
     "https://docs.bigmodel.cn/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 1028,
-      "checkedAt": "2026-12-14T19:29:41.448Z"
+      "latencyMs": 572,
+      "checkedAt": "2026-12-21T10:46:19.318Z"
     },
     "https://docs.cohere.com/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 354,
-      "checkedAt": "2026-12-14T19:29:40.776Z"
+      "latencyMs": 345,
+      "checkedAt": "2026-12-21T10:46:19.090Z"
     },
     "https://docs.fireworks.ai/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 173,
-      "checkedAt": "2026-12-14T19:29:40.810Z"
+      "latencyMs": 103,
+      "checkedAt": "2026-12-21T10:46:18.940Z"
     },
     "https://docs.mistral.ai/api/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 189,
-      "checkedAt": "2026-12-14T19:29:40.837Z"
+      "latencyMs": 99,
+      "checkedAt": "2026-12-21T10:46:19.021Z"
     },
     "https://docs.together.ai/docs/introduction": {
       "ok": true,
       "status": 200,
-      "latencyMs": 518,
-      "checkedAt": "2026-12-14T19:29:41.244Z"
+      "latencyMs": 495,
+      "checkedAt": "2026-12-21T10:46:19.440Z"
     },
     "https://docs.x.ai/docs/overview": {
       "ok": true,
       "status": 200,
-      "latencyMs": 337,
-      "checkedAt": "2026-12-14T19:29:41.120Z"
+      "latencyMs": 1625,
+      "checkedAt": "2026-12-21T10:46:20.583Z"
     },
     "https://github.com/567-labs/instructor": {
       "ok": true,
       "status": 200,
-      "latencyMs": 424,
-      "checkedAt": "2026-12-14T19:29:41.239Z"
+      "latencyMs": 1906,
+      "checkedAt": "2026-12-21T10:46:20.934Z"
     },
     "https://github.com/AgentOps-AI/agentops": {
       "ok": true,
       "status": 200,
-      "latencyMs": 544,
-      "checkedAt": "2026-12-14T19:29:41.387Z"
+      "latencyMs": 2260,
+      "checkedAt": "2026-12-21T10:46:21.349Z"
     },
     "https://github.com/Aider-AI/aider": {
       "ok": true,
       "status": 200,
-      "latencyMs": 432,
-      "checkedAt": "2026-12-14T19:29:41.361Z"
+      "latencyMs": 2276,
+      "checkedAt": "2026-12-21T10:46:21.371Z"
     },
     "https://github.com/All-Hands-AI/OpenHands": {
       "ok": true,
       "status": 200,
-      "latencyMs": 552,
-      "checkedAt": "2026-12-14T19:29:41.513Z"
+      "latencyMs": 1192,
+      "checkedAt": "2026-12-21T10:46:20.354Z"
     },
     "https://github.com/Arize-ai/phoenix": {
       "ok": true,
       "status": 200,
-      "latencyMs": 554,
-      "checkedAt": "2026-12-14T19:29:41.586Z"
+      "latencyMs": 1498,
+      "checkedAt": "2026-12-21T10:46:20.822Z"
     },
     "https://github.com/Azure/PyRIT": {
       "ok": true,
       "status": 200,
-      "latencyMs": 382,
-      "checkedAt": "2026-12-14T19:29:41.508Z"
+      "latencyMs": 1042,
+      "checkedAt": "2026-12-21T10:46:20.438Z"
     },
     "https://github.com/Azure/azure-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 409,
-      "checkedAt": "2026-12-14T19:29:41.654Z"
+      "latencyMs": 707,
+      "checkedAt": "2026-12-21T10:46:20.154Z"
     },
     "https://github.com/BerriAI/litellm": {
       "ok": true,
       "status": 200,
-      "latencyMs": 407,
-      "checkedAt": "2026-12-14T19:29:41.657Z"
+      "latencyMs": 1218,
+      "checkedAt": "2026-12-21T10:46:21.378Z"
     },
     "https://github.com/BrainBlend-AI/atomic-agents": {
       "ok": true,
       "status": 200,
-      "latencyMs": 605,
-      "checkedAt": "2026-12-14T19:29:41.973Z"
+      "latencyMs": 1642,
+      "checkedAt": "2026-12-21T10:46:22.003Z"
     },
     "https://github.com/Cinnamon/kotaemon": {
       "ok": true,
       "status": 200,
-      "latencyMs": 561,
-      "checkedAt": "2026-12-14T19:29:41.954Z"
+      "latencyMs": 1003,
+      "checkedAt": "2026-12-21T10:46:21.448Z"
     },
     "https://github.com/Comfy-Org/ComfyUI": {
       "ok": true,
       "status": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-14T19:29:41.968Z"
+      "latencyMs": 882,
+      "checkedAt": "2026-12-21T10:46:21.472Z"
     },
     "https://github.com/ComposioHQ/awesome-claude-skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 565,
-      "checkedAt": "2026-12-14T19:29:42.079Z"
+      "latencyMs": 1459,
+      "checkedAt": "2026-12-21T10:46:22.288Z"
     },
     "https://github.com/ComposioHQ/composio": {
       "ok": true,
       "status": 200,
-      "latencyMs": 560,
-      "checkedAt": "2026-12-14T19:29:42.080Z"
+      "latencyMs": 940,
+      "checkedAt": "2026-12-21T10:46:21.880Z"
     },
     "https://github.com/EleutherAI/lm-evaluation-harness": {
       "ok": true,
       "status": 200,
-      "latencyMs": 574,
-      "checkedAt": "2026-12-14T19:29:42.166Z"
+      "latencyMs": 605,
+      "checkedAt": "2026-12-21T10:46:21.961Z"
     },
     "https://github.com/FlowiseAI/Flowise": {
       "ok": true,
       "status": 200,
-      "latencyMs": 473,
-      "checkedAt": "2026-12-14T19:29:42.133Z"
+      "latencyMs": 849,
+      "checkedAt": "2026-12-21T10:46:22.227Z"
     },
     "https://github.com/FoundationAgents/MetaGPT": {
       "ok": true,
       "status": 200,
-      "latencyMs": 468,
-      "checkedAt": "2026-12-14T19:29:42.131Z"
+      "latencyMs": 958,
+      "checkedAt": "2026-12-21T10:46:22.341Z"
     },
     "https://github.com/FoundationAgents/OpenManus": {
       "ok": true,
       "status": 200,
-      "latencyMs": 496,
-      "checkedAt": "2026-12-14T19:29:42.455Z"
+      "latencyMs": 652,
+      "checkedAt": "2026-12-21T10:46:22.106Z"
     },
     "https://github.com/Giskard-AI/giskard-oss": {
       "ok": true,
       "status": 200,
-      "latencyMs": 549,
-      "checkedAt": "2026-12-14T19:29:42.523Z"
+      "latencyMs": 653,
+      "checkedAt": "2026-12-21T10:46:22.131Z"
     },
     "https://github.com/HKUDS/LightRAG": {
       "ok": true,
       "status": 200,
-      "latencyMs": 416,
-      "checkedAt": "2026-12-14T19:29:42.395Z"
+      "latencyMs": 728,
+      "checkedAt": "2026-12-21T10:46:22.615Z"
     },
     "https://github.com/Helicone/helicone": {
       "ok": true,
       "status": 200,
-      "latencyMs": 503,
-      "checkedAt": "2026-12-14T19:29:42.587Z"
+      "latencyMs": 605,
+      "checkedAt": "2026-12-21T10:46:22.573Z"
     },
     "https://github.com/Kong/kong": {
       "ok": true,
       "status": 200,
-      "latencyMs": 435,
-      "checkedAt": "2026-12-14T19:29:42.521Z"
+      "latencyMs": 944,
+      "checkedAt": "2026-12-21T10:46:22.954Z"
     },
     "https://github.com/Mintplex-Labs/anything-llm": {
       "ok": true,
       "status": 200,
-      "latencyMs": 428,
-      "checkedAt": "2026-12-14T19:29:42.565Z"
+      "latencyMs": 415,
+      "checkedAt": "2026-12-21T10:46:22.528Z"
     },
     "https://github.com/MoonshotAI/kimi-cli": {
       "ok": true,
       "status": 200,
-      "latencyMs": 485,
-      "checkedAt": "2026-12-14T19:29:42.624Z"
+      "latencyMs": 683,
+      "checkedAt": "2026-12-21T10:46:22.820Z"
     },
     "https://github.com/NVIDIA-NeMo/Guardrails": {
       "ok": true,
       "status": 200,
-      "latencyMs": 457,
-      "checkedAt": "2026-12-14T19:29:42.630Z"
+      "latencyMs": 736,
+      "checkedAt": "2026-12-21T10:46:22.969Z"
     },
     "https://github.com/NVIDIA/TensorRT-LLM": {
       "ok": true,
       "status": 200,
-      "latencyMs": 574,
-      "checkedAt": "2026-12-14T19:29:42.975Z"
+      "latencyMs": 837,
+      "checkedAt": "2026-12-21T10:46:23.132Z"
     },
     "https://github.com/NVIDIA/garak": {
       "ok": true,
       "status": 200,
-      "latencyMs": 431,
-      "checkedAt": "2026-12-14T19:29:42.893Z"
+      "latencyMs": 47,
+      "checkedAt": "2026-12-21T10:46:22.394Z"
     },
     "https://github.com/PipedreamHQ/pipedream": {
       "ok": true,
       "status": 200,
-      "latencyMs": 425,
-      "checkedAt": "2026-12-14T19:29:42.952Z"
+      "latencyMs": 772,
+      "checkedAt": "2026-12-21T10:46:23.173Z"
     },
     "https://github.com/PrefectHQ/prefect": {
       "ok": true,
       "status": 200,
-      "latencyMs": 474,
-      "checkedAt": "2026-12-14T19:29:43.002Z"
+      "latencyMs": 785,
+      "checkedAt": "2026-12-21T10:46:23.320Z"
     },
     "https://github.com/QuivrHQ/quivr": {
       "ok": true,
       "status": 200,
-      "latencyMs": 558,
-      "checkedAt": "2026-12-14T19:29:43.130Z"
+      "latencyMs": 1439,
+      "checkedAt": "2026-12-21T10:46:24.018Z"
     },
     "https://github.com/QwenLM/qwen-code": {
       "ok": true,
       "status": 200,
-      "latencyMs": 508,
-      "checkedAt": "2026-12-14T19:29:43.102Z"
+      "latencyMs": 47,
+      "checkedAt": "2026-12-21T10:46:22.668Z"
     },
     "https://github.com/SWE-agent/SWE-agent": {
       "ok": true,
       "status": 200,
-      "latencyMs": 413,
-      "checkedAt": "2026-12-14T19:29:43.044Z"
+      "latencyMs": 873,
+      "checkedAt": "2026-12-21T10:46:23.548Z"
     },
     "https://github.com/Significant-Gravitas/AutoGPT": {
       "ok": true,
       "status": 200,
-      "latencyMs": 462,
-      "checkedAt": "2026-12-14T19:29:43.098Z"
+      "latencyMs": 800,
+      "checkedAt": "2026-12-21T10:46:23.627Z"
     },
     "https://github.com/TheR1D/shell_gpt": {
       "ok": true,
       "status": 200,
-      "latencyMs": 466,
-      "checkedAt": "2026-12-14T19:29:43.365Z"
+      "latencyMs": 958,
+      "checkedAt": "2026-12-21T10:46:23.919Z"
     },
     "https://github.com/UKGovernmentBEIS/inspect_ai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 457,
-      "checkedAt": "2026-12-14T19:29:43.415Z"
+      "latencyMs": 738,
+      "checkedAt": "2026-12-21T10:46:23.713Z"
     },
     "https://github.com/Unstructured-IO/unstructured": {
       "ok": true,
       "status": 200,
-      "latencyMs": 497,
-      "checkedAt": "2026-12-14T19:29:43.478Z"
+      "latencyMs": 639,
+      "checkedAt": "2026-12-21T10:46:23.778Z"
     },
     "https://github.com/VoltAgent/awesome-agent-skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 616,
-      "checkedAt": "2026-12-14T19:29:43.624Z"
+      "latencyMs": 1288,
+      "checkedAt": "2026-12-21T10:46:24.468Z"
     },
     "https://github.com/VoltAgent/voltagent": {
       "ok": true,
       "status": 200,
-      "latencyMs": 499,
-      "checkedAt": "2026-12-14T19:29:43.549Z"
+      "latencyMs": 625,
+      "checkedAt": "2026-12-21T10:46:23.952Z"
     },
     "https://github.com/activepieces/activepieces": {
       "ok": true,
       "status": 200,
-      "latencyMs": 453,
-      "checkedAt": "2026-12-14T19:29:43.557Z"
+      "latencyMs": 938,
+      "checkedAt": "2026-12-21T10:46:24.493Z"
     },
     "https://github.com/agentscope-ai/agentscope": {
       "ok": true,
       "status": 200,
-      "latencyMs": 490,
-      "checkedAt": "2026-12-14T19:29:43.598Z"
+      "latencyMs": 1025,
+      "checkedAt": "2026-12-21T10:46:24.659Z"
     },
     "https://github.com/agno-agi/agno": {
       "ok": true,
       "status": 200,
-      "latencyMs": 465,
-      "checkedAt": "2026-12-14T19:29:43.601Z"
+      "latencyMs": 902,
+      "checkedAt": "2026-12-21T10:46:24.622Z"
     },
     "https://github.com/alirezarezvani/claude-skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 434,
-      "checkedAt": "2026-12-14T19:29:43.805Z"
+      "latencyMs": 1131,
+      "checkedAt": "2026-12-21T10:46:24.916Z"
     },
     "https://github.com/anomalyco/opencode": {
       "ok": true,
       "status": 200,
-      "latencyMs": 437,
-      "checkedAt": "2026-12-14T19:29:43.858Z"
+      "latencyMs": 47,
+      "checkedAt": "2026-12-21T10:46:23.972Z"
     },
     "https://github.com/anthropics/claude-code": {
       "ok": true,
       "status": 200,
-      "latencyMs": 417,
-      "checkedAt": "2026-12-14T19:29:43.902Z"
+      "latencyMs": 830,
+      "checkedAt": "2026-12-21T10:46:24.788Z"
     },
     "https://github.com/anthropics/courses": {
       "ok": true,
       "status": 200,
-      "latencyMs": 380,
-      "checkedAt": "2026-12-14T19:29:43.935Z"
+      "latencyMs": 715,
+      "checkedAt": "2026-12-21T10:46:24.692Z"
     },
     "https://github.com/anthropics/skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 429,
-      "checkedAt": "2026-12-14T19:29:43.992Z"
+      "latencyMs": 859,
+      "checkedAt": "2026-12-21T10:46:24.884Z"
     },
     "https://github.com/anthropics/skills/tree/main/skills/frontend-design": {
       "ok": true,
       "status": 200,
-      "latencyMs": 312,
-      "checkedAt": "2026-12-14T19:29:43.915Z"
+      "latencyMs": 642,
+      "checkedAt": "2026-12-21T10:46:25.117Z"
     },
     "https://github.com/anthropics/skills/tree/main/skills/skill-creator": {
       "ok": true,
       "status": 200,
-      "latencyMs": 326,
-      "checkedAt": "2026-12-14T19:29:43.934Z"
+      "latencyMs": 753,
+      "checkedAt": "2026-12-21T10:46:25.253Z"
     },
     "https://github.com/apache/airflow": {
       "ok": true,
       "status": 200,
-      "latencyMs": 723,
-      "checkedAt": "2026-12-14T19:29:44.354Z"
+      "latencyMs": 1556,
+      "checkedAt": "2026-12-21T10:46:26.185Z"
     },
     "https://github.com/asgeirtj/system_prompts_leaks": {
       "ok": true,
       "status": 200,
-      "latencyMs": 458,
-      "checkedAt": "2026-12-14T19:29:44.268Z"
+      "latencyMs": 621,
+      "checkedAt": "2026-12-21T10:46:25.286Z"
     },
     "https://github.com/aws/amazon-q-developer-cli": {
       "ok": true,
       "status": 200,
-      "latencyMs": 550,
-      "checkedAt": "2026-12-14T19:29:44.413Z"
+      "latencyMs": 1435,
+      "checkedAt": "2026-12-21T10:46:26.134Z"
     },
     "https://github.com/awslabs/mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 665,
-      "checkedAt": "2026-12-14T19:29:44.573Z"
+      "latencyMs": 1355,
+      "checkedAt": "2026-12-21T10:46:26.150Z"
     },
     "https://github.com/bentoml/BentoML": {
       "ok": true,
       "status": 200,
-      "latencyMs": 464,
-      "checkedAt": "2026-12-14T19:29:44.384Z"
+      "latencyMs": 1411,
+      "checkedAt": "2026-12-21T10:46:26.301Z"
     },
     "https://github.com/block/goose": {
       "ok": true,
       "status": 200,
-      "latencyMs": 507,
-      "checkedAt": "2026-12-14T19:29:44.447Z"
+      "latencyMs": 2338,
+      "checkedAt": "2026-12-21T10:46:27.260Z"
     },
     "https://github.com/braintrustdata/braintrust-sdk": {
       "ok": true,
       "status": 200,
-      "latencyMs": 593,
-      "checkedAt": "2026-12-14T19:29:44.534Z"
+      "latencyMs": 2701,
+      "checkedAt": "2026-12-21T10:46:27.825Z"
     },
     "https://github.com/browser-use/browser-use": {
       "ok": true,
       "status": 200,
-      "latencyMs": 484,
-      "checkedAt": "2026-12-14T19:29:44.482Z"
+      "latencyMs": 1043,
+      "checkedAt": "2026-12-21T10:46:26.303Z"
     },
     "https://github.com/browserbase/mcp-server-browserbase": {
       "ok": true,
       "status": 200,
-      "latencyMs": 475,
-      "checkedAt": "2026-12-14T19:29:44.749Z"
+      "latencyMs": 1621,
+      "checkedAt": "2026-12-21T10:46:26.914Z"
     },
     "https://github.com/camel-ai/camel": {
       "ok": true,
       "status": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-14T19:29:44.872Z"
+      "latencyMs": 1494,
+      "checkedAt": "2026-12-21T10:46:27.634Z"
     },
     "https://github.com/charmbracelet/crush": {
       "ok": true,
       "status": 200,
-      "latencyMs": 439,
-      "checkedAt": "2026-12-14T19:29:44.830Z"
+      "latencyMs": 1159,
+      "checkedAt": "2026-12-21T10:46:27.316Z"
     },
     "https://github.com/charmbracelet/mods": {
       "ok": true,
       "status": 200,
-      "latencyMs": 516,
-      "checkedAt": "2026-12-14T19:29:44.935Z"
+      "latencyMs": 1174,
+      "checkedAt": "2026-12-21T10:46:27.365Z"
     },
     "https://github.com/chroma-core/chroma": {
       "ok": true,
       "status": 200,
-      "latencyMs": 396,
-      "checkedAt": "2026-12-14T19:29:44.849Z"
+      "latencyMs": 1418,
+      "checkedAt": "2026-12-21T10:46:27.725Z"
     },
     "https://github.com/cloudflare/mcp-server-cloudflare": {
       "ok": true,
       "status": 200,
-      "latencyMs": 87,
-      "checkedAt": "2026-12-14T19:29:44.574Z"
+      "latencyMs": 1007,
+      "checkedAt": "2026-12-21T10:46:27.317Z"
     },
     "https://github.com/comet-ml/opik": {
       "ok": true,
       "status": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-14T19:29:45.054Z"
+      "latencyMs": 1543,
+      "checkedAt": "2026-12-21T10:46:28.464Z"
     },
     "https://github.com/conductor-oss/conductor": {
       "ok": true,
       "status": 200,
-      "latencyMs": 597,
-      "checkedAt": "2026-12-14T19:29:45.175Z"
+      "latencyMs": 1742,
+      "checkedAt": "2026-12-21T10:46:29.009Z"
     },
     "https://github.com/confident-ai/deepeval": {
       "ok": true,
       "status": 200,
-      "latencyMs": 506,
-      "checkedAt": "2026-12-14T19:29:45.086Z"
+      "latencyMs": 1410,
+      "checkedAt": "2026-12-21T10:46:28.733Z"
     },
     "https://github.com/containers/kubernetes-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 547,
-      "checkedAt": "2026-12-14T19:29:45.303Z"
+      "latencyMs": 1164,
+      "checkedAt": "2026-12-21T10:46:28.488Z"
     },
     "https://github.com/continuedev/continue": {
       "ok": true,
       "status": 200,
-      "latencyMs": 485,
-      "checkedAt": "2026-12-14T19:29:45.320Z"
+      "latencyMs": 2222,
+      "checkedAt": "2026-12-21T10:46:29.593Z"
     },
     "https://github.com/crewAIInc/crewAI": {
       "ok": true,
       "status": 200,
-      "latencyMs": 518,
-      "checkedAt": "2026-12-14T19:29:45.372Z"
+      "latencyMs": 1308,
+      "checkedAt": "2026-12-21T10:46:28.949Z"
     },
     "https://github.com/crystaldba/postgres-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-14T19:29:45.391Z"
+      "latencyMs": 1298,
+      "checkedAt": "2026-12-21T10:46:29.029Z"
     },
     "https://github.com/dagster-io/dagster": {
       "ok": true,
       "status": 200,
-      "latencyMs": 448,
-      "checkedAt": "2026-12-14T19:29:45.390Z"
+      "latencyMs": 1058,
+      "checkedAt": "2026-12-21T10:46:28.890Z"
     },
     "https://github.com/dair-ai/Prompt-Engineering-Guide": {
       "ok": true,
       "status": 200,
-      "latencyMs": 525,
-      "checkedAt": "2026-12-14T19:29:45.585Z"
+      "latencyMs": 783,
+      "checkedAt": "2026-12-21T10:46:29.254Z"
     },
     "https://github.com/danielmiessler/fabric": {
       "ok": true,
       "status": 200,
-      "latencyMs": 458,
-      "checkedAt": "2026-12-14T19:29:45.550Z"
+      "latencyMs": 885,
+      "checkedAt": "2026-12-21T10:46:29.379Z"
     },
     "https://github.com/danny-avila/LibreChat": {
       "ok": true,
       "status": 200,
-      "latencyMs": 625,
-      "checkedAt": "2026-12-14T19:29:45.806Z"
+      "latencyMs": 2504,
+      "checkedAt": "2026-12-21T10:46:31.244Z"
     },
     "https://github.com/davila7/claude-code-templates": {
       "ok": true,
       "status": 200,
-      "latencyMs": 466,
-      "checkedAt": "2026-12-14T19:29:45.774Z"
+      "latencyMs": 1750,
+      "checkedAt": "2026-12-21T10:46:30.647Z"
     },
     "https://github.com/daytonaio/daytona": {
       "ok": true,
       "status": 200,
-      "latencyMs": 458,
-      "checkedAt": "2026-12-14T19:29:45.784Z"
+      "latencyMs": 1500,
+      "checkedAt": "2026-12-21T10:46:30.456Z"
     },
     "https://github.com/deepset-ai/haystack": {
       "ok": true,
       "status": 200,
-      "latencyMs": 517,
-      "checkedAt": "2026-12-14T19:29:45.896Z"
+      "latencyMs": 1428,
+      "checkedAt": "2026-12-21T10:46:30.444Z"
     },
     "https://github.com/docker/mcp-gateway": {
       "ok": true,
       "status": 200,
-      "latencyMs": 519,
-      "checkedAt": "2026-12-14T19:29:45.914Z"
+      "latencyMs": 1099,
+      "checkedAt": "2026-12-21T10:46:30.135Z"
     },
     "https://github.com/docling-project/docling": {
       "ok": true,
       "status": 200,
-      "latencyMs": 433,
-      "checkedAt": "2026-12-14T19:29:45.830Z"
+      "latencyMs": 1475,
+      "checkedAt": "2026-12-21T10:46:30.736Z"
     },
     "https://github.com/e2b-dev/E2B": {
       "ok": true,
       "status": 200,
-      "latencyMs": 454,
-      "checkedAt": "2026-12-14T19:29:46.009Z"
+      "latencyMs": 1186,
+      "checkedAt": "2026-12-21T10:46:30.572Z"
     },
     "https://github.com/elastic/elasticsearch": {
       "ok": true,
       "status": 200,
-      "latencyMs": 464,
-      "checkedAt": "2026-12-14T19:29:46.055Z"
+      "latencyMs": 439,
+      "checkedAt": "2026-12-21T10:46:30.039Z"
     },
     "https://github.com/envoyproxy/ai-gateway": {
       "ok": true,
       "status": 200,
-      "latencyMs": 588,
-      "checkedAt": "2026-12-14T19:29:46.367Z"
+      "latencyMs": 1752,
+      "checkedAt": "2026-12-21T10:46:31.798Z"
     },
     "https://github.com/eth-sri/lmql": {
       "ok": true,
       "status": 200,
-      "latencyMs": 471,
-      "checkedAt": "2026-12-14T19:29:46.261Z"
+      "latencyMs": 1080,
+      "checkedAt": "2026-12-21T10:46:31.221Z"
     },
     "https://github.com/evidentlyai/evidently": {
       "ok": true,
       "status": 200,
-      "latencyMs": 421,
-      "checkedAt": "2026-12-14T19:29:46.233Z"
+      "latencyMs": 1240,
+      "checkedAt": "2026-12-21T10:46:31.691Z"
     },
     "https://github.com/exa-labs/exa-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 401,
-      "checkedAt": "2026-12-14T19:29:46.237Z"
+      "latencyMs": 1265,
+      "checkedAt": "2026-12-21T10:46:31.727Z"
     },
     "https://github.com/explodinggradients/ragas": {
       "ok": true,
       "status": 200,
-      "latencyMs": 573,
-      "checkedAt": "2026-12-14T19:29:46.474Z"
+      "latencyMs": 1326,
+      "checkedAt": "2026-12-21T10:46:31.905Z"
     },
     "https://github.com/f/awesome-chatgpt-prompts": {
       "ok": true,
       "status": 200,
-      "latencyMs": 495,
-      "checkedAt": "2026-12-14T19:29:46.415Z"
+      "latencyMs": 1580,
+      "checkedAt": "2026-12-21T10:46:32.234Z"
     },
     "https://github.com/facebookresearch/faiss": {
       "ok": true,
       "status": 200,
-      "latencyMs": 440,
-      "checkedAt": "2026-12-14T19:29:46.455Z"
+      "latencyMs": 1031,
+      "checkedAt": "2026-12-21T10:46:31.774Z"
     },
     "https://github.com/firecrawl/firecrawl-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 531,
-      "checkedAt": "2026-12-14T19:29:46.591Z"
+      "latencyMs": 644,
+      "checkedAt": "2026-12-21T10:46:31.873Z"
     },
     "https://github.com/frdel/agent-zero": {
       "ok": true,
       "status": 200,
-      "latencyMs": 588,
-      "checkedAt": "2026-12-14T19:29:46.826Z"
+      "latencyMs": 1081,
+      "checkedAt": "2026-12-21T10:46:32.331Z"
     },
     "https://github.com/getsentry/sentry-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 575,
-      "checkedAt": "2026-12-14T19:29:46.817Z"
+      "latencyMs": 1318,
+      "checkedAt": "2026-12-21T10:46:33.016Z"
     },
     "https://github.com/ggml-org/llama.cpp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 431,
-      "checkedAt": "2026-12-14T19:29:46.698Z"
+      "latencyMs": 50,
+      "checkedAt": "2026-12-21T10:46:31.782Z"
     },
     "https://github.com/github/awesome-copilot": {
       "ok": true,
       "status": 200,
-      "latencyMs": 541,
-      "checkedAt": "2026-12-14T19:29:46.914Z"
+      "latencyMs": 895,
+      "checkedAt": "2026-12-21T10:46:32.675Z"
     },
     "https://github.com/github/copilot-cli": {
       "ok": true,
       "status": 200,
-      "latencyMs": 445,
-      "checkedAt": "2026-12-14T19:29:46.865Z"
+      "latencyMs": 498,
+      "checkedAt": "2026-12-21T10:46:32.287Z"
     },
     "https://github.com/github/github-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 522,
-      "checkedAt": "2026-12-14T19:29:46.982Z"
+      "latencyMs": 1117,
+      "checkedAt": "2026-12-21T10:46:32.921Z"
     },
     "https://github.com/google-gemini/gemini-cli": {
       "ok": true,
       "status": 200,
-      "latencyMs": 502,
-      "checkedAt": "2026-12-14T19:29:46.981Z"
+      "latencyMs": 47,
+      "checkedAt": "2026-12-21T10:46:31.927Z"
     },
     "https://github.com/google/adk-python": {
       "ok": true,
       "status": 200,
-      "latencyMs": 496,
-      "checkedAt": "2026-12-14T19:29:47.093Z"
+      "latencyMs": 495,
+      "checkedAt": "2026-12-21T10:46:32.406Z"
     },
     "https://github.com/googlemaps/platform-ai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 479,
-      "checkedAt": "2026-12-14T19:29:47.182Z"
+      "latencyMs": 705,
+      "checkedAt": "2026-12-21T10:46:32.638Z"
     },
     "https://github.com/gptme/gptme": {
       "ok": true,
       "status": 200,
-      "latencyMs": 535,
-      "checkedAt": "2026-12-14T19:29:47.359Z"
+      "latencyMs": 1007,
+      "checkedAt": "2026-12-21T10:46:33.250Z"
     },
     "https://github.com/grafana/mcp-grafana": {
       "ok": true,
       "status": 200,
-      "latencyMs": 783,
-      "checkedAt": "2026-12-14T19:29:47.615Z"
+      "latencyMs": 1261,
+      "checkedAt": "2026-12-21T10:46:33.554Z"
     },
     "https://github.com/guardrails-ai/guardrails": {
       "ok": true,
       "status": 200,
-      "latencyMs": 530,
-      "checkedAt": "2026-12-14T19:29:47.401Z"
+      "latencyMs": 402,
+      "checkedAt": "2026-12-21T10:46:32.740Z"
     },
     "https://github.com/guidance-ai/guidance": {
       "ok": true,
       "status": 200,
-      "latencyMs": 438,
-      "checkedAt": "2026-12-14T19:29:47.358Z"
+      "latencyMs": 417,
+      "checkedAt": "2026-12-21T10:46:32.830Z"
     },
     "https://github.com/hashicorp/terraform-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 523,
-      "checkedAt": "2026-12-14T19:29:47.510Z"
+      "latencyMs": 807,
+      "checkedAt": "2026-12-21T10:46:33.452Z"
     },
     "https://github.com/hatchet-dev/hatchet": {
       "ok": true,
       "status": 200,
-      "latencyMs": 448,
-      "checkedAt": "2026-12-14T19:29:47.436Z"
+      "latencyMs": 775,
+      "checkedAt": "2026-12-21T10:46:33.457Z"
     },
     "https://github.com/huggingface/skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 460,
-      "checkedAt": "2026-12-14T19:29:47.558Z"
+      "latencyMs": 549,
+      "checkedAt": "2026-12-21T10:46:33.295Z"
     },
     "https://github.com/huggingface/smolagents": {
       "ok": true,
       "status": 200,
-      "latencyMs": 424,
-      "checkedAt": "2026-12-14T19:29:47.612Z"
+      "latencyMs": 498,
+      "checkedAt": "2026-12-21T10:46:33.334Z"
     },
     "https://github.com/huggingface/text-generation-inference": {
       "ok": true,
       "status": 200,
-      "latencyMs": 446,
-      "checkedAt": "2026-12-14T19:29:47.809Z"
+      "latencyMs": 920,
+      "checkedAt": "2026-12-21T10:46:33.848Z"
     },
     "https://github.com/huginn/huginn": {
       "ok": true,
       "status": 200,
-      "latencyMs": 499,
-      "checkedAt": "2026-12-14T19:29:47.863Z"
+      "latencyMs": 877,
+      "checkedAt": "2026-12-21T10:46:33.899Z"
     },
     "https://github.com/i-am-bee/beeai-framework": {
       "ok": true,
       "status": 200,
-      "latencyMs": 508,
-      "checkedAt": "2026-12-14T19:29:47.916Z"
+      "latencyMs": 701,
+      "checkedAt": "2026-12-21T10:46:33.957Z"
     },
     "https://github.com/infiniflow/ragflow": {
       "ok": true,
       "status": 200,
-      "latencyMs": 493,
-      "checkedAt": "2026-12-14T19:29:47.935Z"
+      "latencyMs": 540,
+      "checkedAt": "2026-12-21T10:46:33.842Z"
     },
     "https://github.com/inngest/inngest": {
       "ok": true,
       "status": 200,
-      "latencyMs": 460,
-      "checkedAt": "2026-12-14T19:29:47.976Z"
+      "latencyMs": 617,
+      "checkedAt": "2026-12-21T10:46:33.958Z"
     },
     "https://github.com/kestra-io/kestra": {
       "ok": true,
       "status": 200,
-      "latencyMs": 498,
-      "checkedAt": "2026-12-14T19:29:48.063Z"
+      "latencyMs": 477,
+      "checkedAt": "2026-12-21T10:46:33.936Z"
     },
     "https://github.com/kserve/kserve": {
       "ok": true,
       "status": 200,
-      "latencyMs": 498,
-      "checkedAt": "2026-12-14T19:29:48.116Z"
+      "latencyMs": 678,
+      "checkedAt": "2026-12-21T10:46:34.141Z"
     },
     "https://github.com/lancedb/lancedb": {
       "ok": true,
       "status": 200,
-      "latencyMs": 415,
-      "checkedAt": "2026-12-14T19:29:48.036Z"
+      "latencyMs": 456,
+      "checkedAt": "2026-12-21T10:46:34.018Z"
     },
     "https://github.com/langchain-ai/langchain": {
       "ok": true,
       "status": 200,
-      "latencyMs": 446,
-      "checkedAt": "2026-12-14T19:29:48.261Z"
+      "latencyMs": 548,
+      "checkedAt": "2026-12-21T10:46:34.398Z"
     },
     "https://github.com/langchain-ai/langgraph": {
       "ok": true,
       "status": 200,
-      "latencyMs": 416,
-      "checkedAt": "2026-12-14T19:29:48.285Z"
+      "latencyMs": 846,
+      "checkedAt": "2026-12-21T10:46:34.700Z"
     },
     "https://github.com/langflow-ai/langflow": {
       "ok": true,
       "status": 200,
-      "latencyMs": 441,
-      "checkedAt": "2026-12-14T19:29:48.362Z"
+      "latencyMs": 614,
+      "checkedAt": "2026-12-21T10:46:34.520Z"
     },
     "https://github.com/langfuse/langfuse": {
       "ok": true,
       "status": 200,
-      "latencyMs": 515,
-      "checkedAt": "2026-12-14T19:29:48.455Z"
+      "latencyMs": 513,
+      "checkedAt": "2026-12-21T10:46:34.456Z"
     },
     "https://github.com/langgenius/dify": {
       "ok": true,
       "status": 200,
-      "latencyMs": 530,
-      "checkedAt": "2026-12-14T19:29:48.513Z"
+      "latencyMs": 878,
+      "checkedAt": "2026-12-21T10:46:34.842Z"
     },
     "https://github.com/langgptai/LangGPT": {
       "ok": true,
       "status": 200,
-      "latencyMs": 492,
-      "checkedAt": "2026-12-14T19:29:48.534Z"
+      "latencyMs": 616,
+      "checkedAt": "2026-12-21T10:46:34.581Z"
     },
     "https://github.com/lastmile-ai/mcp-agent": {
       "ok": true,
       "status": 200,
-      "latencyMs": 434,
-      "checkedAt": "2026-12-14T19:29:48.502Z"
+      "latencyMs": 564,
+      "checkedAt": "2026-12-21T10:46:34.588Z"
     },
     "https://github.com/letta-ai/letta": {
       "ok": true,
       "status": 200,
-      "latencyMs": 426,
-      "checkedAt": "2026-12-14T19:29:48.547Z"
+      "latencyMs": 947,
+      "checkedAt": "2026-12-21T10:46:35.095Z"
     },
     "https://github.com/lobehub/lobe-chat": {
       "ok": true,
       "status": 200,
-      "latencyMs": 607,
-      "checkedAt": "2026-12-14T19:29:48.874Z"
+      "latencyMs": 1026,
+      "checkedAt": "2026-12-21T10:46:35.430Z"
     },
     "https://github.com/makenotion/notion-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 425,
-      "checkedAt": "2026-12-14T19:29:48.716Z"
+      "latencyMs": 671,
+      "checkedAt": "2026-12-21T10:46:35.134Z"
     },
     "https://github.com/mastra-ai/mastra": {
       "ok": true,
       "status": 200,
-      "latencyMs": 447,
-      "checkedAt": "2026-12-14T19:29:48.815Z"
+      "latencyMs": 626,
+      "checkedAt": "2026-12-21T10:46:35.152Z"
     },
     "https://github.com/microsoft/TaskWeaver": {
       "ok": true,
       "status": 200,
-      "latencyMs": 607,
-      "checkedAt": "2026-12-14T19:29:49.068Z"
+      "latencyMs": 930,
+      "checkedAt": "2026-12-21T10:46:35.518Z"
     },
     "https://github.com/microsoft/autogen": {
       "ok": true,
       "status": 200,
-      "latencyMs": 521,
-      "checkedAt": "2026-12-14T19:29:49.029Z"
+      "latencyMs": 451,
+      "checkedAt": "2026-12-21T10:46:35.045Z"
     },
     "https://github.com/microsoft/graphrag": {
       "ok": true,
       "status": 200,
-      "latencyMs": 524,
-      "checkedAt": "2026-12-14T19:29:49.042Z"
+      "latencyMs": 540,
+      "checkedAt": "2026-12-21T10:46:35.247Z"
     },
     "https://github.com/microsoft/mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 469,
-      "checkedAt": "2026-12-14T19:29:49.008Z"
+      "latencyMs": 481,
+      "checkedAt": "2026-12-21T10:46:35.329Z"
     },
     "https://github.com/microsoft/playwright-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 491,
-      "checkedAt": "2026-12-14T19:29:49.044Z"
+      "latencyMs": 1043,
+      "checkedAt": "2026-12-21T10:46:36.095Z"
     },
     "https://github.com/microsoft/promptbase": {
       "ok": true,
       "status": 200,
-      "latencyMs": 495,
-      "checkedAt": "2026-12-14T19:29:49.217Z"
+      "latencyMs": 895,
+      "checkedAt": "2026-12-21T10:46:35.997Z"
     },
     "https://github.com/microsoft/promptflow": {
       "ok": true,
       "status": 200,
-      "latencyMs": 518,
-      "checkedAt": "2026-12-14T19:29:49.339Z"
+      "latencyMs": 613,
+      "checkedAt": "2026-12-21T10:46:35.754Z"
     },
     "https://github.com/microsoft/semantic-kernel": {
       "ok": true,
       "status": 200,
-      "latencyMs": 494,
-      "checkedAt": "2026-12-14T19:29:49.373Z"
+      "latencyMs": 909,
+      "checkedAt": "2026-12-21T10:46:36.068Z"
     },
     "https://github.com/milvus-io/milvus": {
       "ok": true,
       "status": 200,
-      "latencyMs": 403,
-      "checkedAt": "2026-12-14T19:29:49.417Z"
+      "latencyMs": 720,
+      "checkedAt": "2026-12-21T10:46:35.973Z"
     },
     "https://github.com/modelcontextprotocol/python-sdk": {
       "ok": true,
       "status": 200,
-      "latencyMs": 79,
-      "checkedAt": "2026-12-14T19:29:49.113Z"
+      "latencyMs": 603,
+      "checkedAt": "2026-12-21T10:46:35.940Z"
     },
     "https://github.com/modelcontextprotocol/registry": {
       "ok": true,
       "status": 200,
-      "latencyMs": 525,
-      "checkedAt": "2026-12-14T19:29:49.573Z"
+      "latencyMs": 1244,
+      "checkedAt": "2026-12-21T10:46:36.681Z"
     },
     "https://github.com/modelcontextprotocol/servers": {
       "ok": true,
       "status": 200,
-      "latencyMs": 529,
-      "checkedAt": "2026-12-14T19:29:49.579Z"
+      "latencyMs": 585,
+      "checkedAt": "2026-12-21T10:46:36.109Z"
     },
     "https://github.com/modelcontextprotocol/typescript-sdk": {
       "ok": true,
       "status": 200,
-      "latencyMs": 482,
-      "checkedAt": "2026-12-14T19:29:49.556Z"
+      "latencyMs": 886,
+      "checkedAt": "2026-12-21T10:46:36.646Z"
     },
     "https://github.com/mongodb-js/mongodb-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 670,
-      "checkedAt": "2026-12-14T19:29:49.789Z"
+      "latencyMs": 1175,
+      "checkedAt": "2026-12-21T10:46:37.121Z"
     },
     "https://github.com/mudler/LocalAI": {
       "ok": true,
       "status": 200,
-      "latencyMs": 426,
-      "checkedAt": "2026-12-14T19:29:49.649Z"
+      "latencyMs": 1144,
+      "checkedAt": "2026-12-21T10:46:37.124Z"
     },
     "https://github.com/musistudio/claude-code-router": {
       "ok": true,
       "status": 200,
-      "latencyMs": 376,
-      "checkedAt": "2026-12-14T19:29:49.721Z"
+      "latencyMs": 741,
+      "checkedAt": "2026-12-21T10:46:36.744Z"
     },
     "https://github.com/n8n-io/n8n": {
       "ok": true,
       "status": 200,
-      "latencyMs": 437,
-      "checkedAt": "2026-12-14T19:29:49.817Z"
+      "latencyMs": 851,
+      "checkedAt": "2026-12-21T10:46:36.926Z"
     },
     "https://github.com/neo4j-contrib/mcp-neo4j": {
       "ok": true,
       "status": 200,
-      "latencyMs": 555,
-      "checkedAt": "2026-12-14T19:29:49.977Z"
+      "latencyMs": 1151,
+      "checkedAt": "2026-12-21T10:46:37.253Z"
     },
     "https://github.com/neo4j/neo4j-graphrag-python": {
       "ok": true,
       "status": 200,
-      "latencyMs": 510,
-      "checkedAt": "2026-12-14T19:29:50.072Z"
+      "latencyMs": 1158,
+      "checkedAt": "2026-12-21T10:46:37.273Z"
     },
     "https://github.com/neuml/txtai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 520,
-      "checkedAt": "2026-12-14T19:29:50.100Z"
+      "latencyMs": 1009,
+      "checkedAt": "2026-12-21T10:46:37.662Z"
     },
     "https://github.com/node-red/node-red": {
       "ok": true,
       "status": 200,
-      "latencyMs": 418,
-      "checkedAt": "2026-12-14T19:29:50.003Z"
+      "latencyMs": 751,
+      "checkedAt": "2026-12-21T10:46:37.439Z"
     },
     "https://github.com/obra/superpowers": {
       "ok": true,
       "status": 200,
-      "latencyMs": 504,
-      "checkedAt": "2026-12-14T19:29:50.158Z"
+      "latencyMs": 1380,
+      "checkedAt": "2026-12-21T10:46:38.131Z"
     },
     "https://github.com/ollama/ollama": {
       "ok": true,
       "status": 200,
-      "latencyMs": 481,
-      "checkedAt": "2026-12-14T19:29:50.207Z"
+      "latencyMs": 964,
+      "checkedAt": "2026-12-21T10:46:37.896Z"
     },
     "https://github.com/onyx-dot-app/onyx": {
       "ok": true,
       "status": 200,
-      "latencyMs": 426,
-      "checkedAt": "2026-12-14T19:29:50.221Z"
+      "latencyMs": 853,
+      "checkedAt": "2026-12-21T10:46:37.982Z"
     },
     "https://github.com/open-webui/open-webui": {
       "ok": true,
       "status": 200,
-      "latencyMs": 480,
-      "checkedAt": "2026-12-14T19:29:50.303Z"
+      "latencyMs": 1386,
+      "checkedAt": "2026-12-21T10:46:38.516Z"
     },
     "https://github.com/openai/codex": {
       "ok": true,
       "status": 200,
-      "latencyMs": 423,
-      "checkedAt": "2026-12-14T19:29:50.406Z"
+      "latencyMs": 868,
+      "checkedAt": "2026-12-21T10:46:38.127Z"
     },
     "https://github.com/openai/evals": {
       "ok": true,
       "status": 200,
-      "latencyMs": 427,
-      "checkedAt": "2026-12-14T19:29:50.435Z"
+      "latencyMs": 867,
+      "checkedAt": "2026-12-21T10:46:38.146Z"
     },
     "https://github.com/openai/openai-agents-js": {
       "ok": true,
       "status": 200,
-      "latencyMs": 474,
-      "checkedAt": "2026-12-14T19:29:50.552Z"
+      "latencyMs": 696,
+      "checkedAt": "2026-12-21T10:46:38.142Z"
     },
     "https://github.com/openai/openai-agents-python": {
       "ok": true,
       "status": 200,
-      "latencyMs": 412,
-      "checkedAt": "2026-12-14T19:29:50.517Z"
+      "latencyMs": 1046,
+      "checkedAt": "2026-12-21T10:46:38.716Z"
     },
     "https://github.com/openai/openai-cookbook": {
       "ok": true,
       "status": 200,
-      "latencyMs": 409,
-      "checkedAt": "2026-12-14T19:29:50.573Z"
+      "latencyMs": 585,
+      "checkedAt": "2026-12-21T10:46:38.488Z"
     },
     "https://github.com/openai/skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 429,
-      "checkedAt": "2026-12-14T19:29:50.642Z"
+      "latencyMs": 1360,
+      "checkedAt": "2026-12-21T10:46:39.349Z"
     },
     "https://github.com/opensearch-project/OpenSearch": {
       "ok": true,
       "status": 200,
-      "latencyMs": 563,
-      "checkedAt": "2026-12-14T19:29:50.790Z"
+      "latencyMs": 1549,
+      "checkedAt": "2026-12-21T10:46:39.684Z"
     },
     "https://github.com/pab1it0/prometheus-mcp-server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 520,
-      "checkedAt": "2026-12-14T19:29:50.829Z"
+      "latencyMs": 476,
+      "checkedAt": "2026-12-21T10:46:38.613Z"
     },
     "https://github.com/pgvector/pgvector": {
       "ok": true,
       "status": 200,
-      "latencyMs": 447,
-      "checkedAt": "2026-12-14T19:29:50.859Z"
+      "latencyMs": 1288,
+      "checkedAt": "2026-12-21T10:46:39.437Z"
     },
     "https://github.com/plandex-ai/plandex": {
       "ok": true,
       "status": 200,
-      "latencyMs": 454,
-      "checkedAt": "2026-12-14T19:29:50.896Z"
+      "latencyMs": 972,
+      "checkedAt": "2026-12-21T10:46:39.125Z"
     },
     "https://github.com/promptfoo/promptfoo": {
       "ok": true,
       "status": 200,
-      "latencyMs": 490,
-      "checkedAt": "2026-12-14T19:29:51.014Z"
+      "latencyMs": 1342,
+      "checkedAt": "2026-12-21T10:46:39.838Z"
     },
     "https://github.com/punkpeye/awesome-mcp-servers": {
       "ok": true,
       "status": 200,
-      "latencyMs": 556,
-      "checkedAt": "2026-12-14T19:29:51.114Z"
+      "latencyMs": 1175,
+      "checkedAt": "2026-12-21T10:46:39.698Z"
     },
     "https://github.com/pydantic/pydantic-ai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 458,
-      "checkedAt": "2026-12-14T19:29:51.036Z"
+      "latencyMs": 1572,
+      "checkedAt": "2026-12-21T10:46:40.192Z"
     },
     "https://github.com/qdrant/qdrant": {
       "ok": true,
       "status": 200,
-      "latencyMs": 558,
-      "checkedAt": "2026-12-14T19:29:51.205Z"
+      "latencyMs": 1869,
+      "checkedAt": "2026-12-21T10:46:40.592Z"
     },
     "https://github.com/ray-project/ray": {
       "ok": true,
       "status": 200,
-      "latencyMs": 404,
-      "checkedAt": "2026-12-14T19:29:51.199Z"
+      "latencyMs": 1337,
+      "checkedAt": "2026-12-21T10:46:40.468Z"
     },
     "https://github.com/redis/mcp-redis": {
       "ok": true,
       "status": 200,
-      "latencyMs": 474,
-      "checkedAt": "2026-12-14T19:29:51.308Z"
+      "latencyMs": 1046,
+      "checkedAt": "2026-12-21T10:46:40.401Z"
     },
     "https://github.com/restatedev/restate": {
       "ok": true,
       "status": 200,
-      "latencyMs": 467,
-      "checkedAt": "2026-12-14T19:29:51.332Z"
+      "latencyMs": 1150,
+      "checkedAt": "2026-12-21T10:46:40.593Z"
     },
     "https://github.com/run-llama/llama_index": {
       "ok": true,
       "status": 200,
-      "latencyMs": 495,
-      "checkedAt": "2026-12-14T19:29:51.397Z"
+      "latencyMs": 1052,
+      "checkedAt": "2026-12-21T10:46:40.743Z"
     },
     "https://github.com/sgl-project/sglang": {
       "ok": true,
       "status": 200,
-      "latencyMs": 393,
-      "checkedAt": "2026-12-14T19:29:51.413Z"
+      "latencyMs": 1416,
+      "checkedAt": "2026-12-21T10:46:41.121Z"
     },
     "https://github.com/sigoden/aichat": {
       "ok": true,
       "status": 200,
-      "latencyMs": 494,
-      "checkedAt": "2026-12-14T19:29:51.536Z"
+      "latencyMs": 570,
+      "checkedAt": "2026-12-21T10:46:40.415Z"
     },
     "https://github.com/simonw/llm": {
       "ok": true,
       "status": 200,
-      "latencyMs": 507,
-      "checkedAt": "2026-12-14T19:29:51.626Z"
+      "latencyMs": 572,
+      "checkedAt": "2026-12-21T10:46:40.771Z"
     },
     "https://github.com/sooperset/mcp-atlassian": {
       "ok": true,
       "status": 200,
-      "latencyMs": 450,
-      "checkedAt": "2026-12-14T19:29:51.655Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-21T10:46:41.231Z"
     },
     "https://github.com/stanfordnlp/dspy": {
       "ok": true,
       "status": 200,
-      "latencyMs": 461,
-      "checkedAt": "2026-12-14T19:29:51.672Z"
+      "latencyMs": 687,
+      "checkedAt": "2026-12-21T10:46:41.109Z"
     },
     "https://github.com/strands-agents/sdk-python": {
       "ok": true,
       "status": 200,
-      "latencyMs": 620,
-      "checkedAt": "2026-12-14T19:29:51.934Z"
+      "latencyMs": 1320,
+      "checkedAt": "2026-12-21T10:46:41.794Z"
     },
     "https://github.com/stripe/agent-toolkit": {
       "ok": true,
       "status": 200,
-      "latencyMs": 663,
-      "checkedAt": "2026-12-14T19:29:52.000Z"
+      "latencyMs": 1599,
+      "checkedAt": "2026-12-21T10:46:42.198Z"
     },
     "https://github.com/substratusai/kubeai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 578,
-      "checkedAt": "2026-12-14T19:29:51.980Z"
+      "latencyMs": 1581,
+      "checkedAt": "2026-12-21T10:46:42.181Z"
     },
     "https://github.com/supabase-community/supabase-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 628,
-      "checkedAt": "2026-12-14T19:29:52.047Z"
+      "latencyMs": 1706,
+      "checkedAt": "2026-12-21T10:46:42.455Z"
     },
     "https://github.com/tavily-ai/tavily-mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 434,
-      "checkedAt": "2026-12-14T19:29:51.975Z"
+      "latencyMs": 645,
+      "checkedAt": "2026-12-21T10:46:41.424Z"
     },
     "https://github.com/taylorwilsdon/google_workspace_mcp": {
       "ok": true,
       "status": 200,
-      "latencyMs": 430,
-      "checkedAt": "2026-12-14T19:29:52.062Z"
+      "latencyMs": 881,
+      "checkedAt": "2026-12-21T10:46:41.997Z"
     },
     "https://github.com/temporalio/temporal": {
       "ok": true,
       "status": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-14T19:29:52.175Z"
+      "latencyMs": 1642,
+      "checkedAt": "2026-12-21T10:46:42.769Z"
     },
     "https://github.com/trailofbits/skills": {
       "ok": true,
       "status": 200,
-      "latencyMs": 471,
-      "checkedAt": "2026-12-14T19:29:52.149Z"
+      "latencyMs": 758,
+      "checkedAt": "2026-12-21T10:46:41.996Z"
     },
     "https://github.com/triggerdotdev/trigger.dev": {
       "ok": true,
       "status": 200,
-      "latencyMs": 537,
-      "checkedAt": "2026-12-14T19:29:52.477Z"
+      "latencyMs": 824,
+      "checkedAt": "2026-12-21T10:46:42.255Z"
     },
     "https://github.com/triton-inference-server/server": {
       "ok": true,
       "status": 200,
-      "latencyMs": 434,
-      "checkedAt": "2026-12-14T19:29:52.415Z"
+      "latencyMs": 998,
+      "checkedAt": "2026-12-21T10:46:42.799Z"
     },
     "https://github.com/truera/trulens": {
       "ok": true,
       "status": 200,
-      "latencyMs": 450,
-      "checkedAt": "2026-12-14T19:29:52.436Z"
+      "latencyMs": 964,
+      "checkedAt": "2026-12-21T10:46:42.966Z"
     },
     "https://github.com/upstash/context7": {
       "ok": true,
       "status": 200,
-      "latencyMs": 416,
-      "checkedAt": "2026-12-14T19:29:52.422Z"
+      "latencyMs": 895,
+      "checkedAt": "2026-12-21T10:46:42.899Z"
     },
     "https://github.com/uptrain-ai/uptrain": {
       "ok": true,
       "status": 200,
-      "latencyMs": 560,
-      "checkedAt": "2026-12-14T19:29:52.612Z"
+      "latencyMs": 740,
+      "checkedAt": "2026-12-21T10:46:42.928Z"
     },
     "https://github.com/vercel-labs/agent-browser": {
       "ok": true,
       "status": 200,
-      "latencyMs": 448,
-      "checkedAt": "2026-12-14T19:29:52.517Z"
+      "latencyMs": 878,
+      "checkedAt": "2026-12-21T10:46:43.083Z"
     },
     "https://github.com/vercel/ai": {
       "ok": true,
       "status": 200,
-      "latencyMs": 477,
-      "checkedAt": "2026-12-14T19:29:52.632Z"
+      "latencyMs": 1599,
+      "checkedAt": "2026-12-21T10:46:43.861Z"
     },
     "https://github.com/vespa-engine/vespa": {
       "ok": true,
       "status": 200,
-      "latencyMs": 539,
-      "checkedAt": "2026-12-14T19:29:52.720Z"
+      "latencyMs": 1158,
+      "checkedAt": "2026-12-21T10:46:43.620Z"
     },
     "https://github.com/vllm-project/vllm": {
       "ok": true,
       "status": 200,
-      "latencyMs": 369,
-      "checkedAt": "2026-12-14T19:29:52.790Z"
+      "latencyMs": 665,
+      "checkedAt": "2026-12-21T10:46:43.442Z"
     },
     "https://github.com/wandb/weave": {
       "ok": true,
       "status": 200,
-      "latencyMs": 540,
-      "checkedAt": "2026-12-14T19:29:52.967Z"
+      "latencyMs": 719,
+      "checkedAt": "2026-12-21T10:46:43.524Z"
     },
     "https://github.com/weaviate/weaviate": {
       "ok": true,
       "status": 200,
-      "latencyMs": 486,
-      "checkedAt": "2026-12-14T19:29:52.927Z"
+      "latencyMs": 893,
+      "checkedAt": "2026-12-21T10:46:43.798Z"
     },
     "https://github.com/windmill-labs/windmill": {
       "ok": true,
       "status": 200,
-      "latencyMs": 502,
-      "checkedAt": "2026-12-14T19:29:52.984Z"
+      "latencyMs": 816,
+      "checkedAt": "2026-12-21T10:46:43.751Z"
     },
     "https://github.com/wshobson/agents": {
       "ok": true,
       "status": 200,
-      "latencyMs": 394,
-      "checkedAt": "2026-12-14T19:29:52.917Z"
+      "latencyMs": 682,
+      "checkedAt": "2026-12-21T10:46:43.654Z"
     },
     "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools": {
       "ok": true,
       "status": 200,
-      "latencyMs": 412,
-      "checkedAt": "2026-12-14T19:29:53.030Z"
+      "latencyMs": 631,
+      "checkedAt": "2026-12-21T10:46:43.721Z"
     },
     "https://github.com/zylon-ai/private-gpt": {
       "ok": true,
       "status": 200,
-      "latencyMs": 399,
-      "checkedAt": "2026-12-14T19:29:53.036Z"
+      "latencyMs": 817,
+      "checkedAt": "2026-12-21T10:46:44.266Z"
     },
     "https://learnprompting.org/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 187,
-      "checkedAt": "2026-12-14T19:29:52.912Z"
+      "latencyMs": 160,
+      "checkedAt": "2026-12-21T10:46:43.690Z"
     },
     "https://openrouter.ai/docs/quickstart": {
       "ok": true,
       "status": 200,
-      "latencyMs": 190,
-      "checkedAt": "2026-12-14T19:29:52.986Z"
+      "latencyMs": 409,
+      "checkedAt": "2026-12-21T10:46:44.035Z"
     },
     "https://platform.moonshot.cn/docs/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 4108,
-      "checkedAt": "2026-12-14T19:29:57.027Z"
+      "latencyMs": 2917,
+      "checkedAt": "2026-12-21T10:46:46.579Z"
     },
     "https://platform.openai.com/docs/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 377,
-      "checkedAt": "2026-12-14T19:29:53.299Z"
+      "latencyMs": 134,
+      "checkedAt": "2026-12-21T10:46:43.831Z"
     },
     "https://platform.openai.com/docs/guides/prompt-engineering": {
       "ok": true,
       "status": 200,
-      "latencyMs": 387,
-      "checkedAt": "2026-12-14T19:29:53.320Z"
+      "latencyMs": 184,
+      "checkedAt": "2026-12-21T10:46:43.911Z"
     },
     "https://prompts.chat/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 526,
-      "checkedAt": "2026-12-14T19:29:53.499Z"
+      "latencyMs": 652,
+      "checkedAt": "2026-12-21T10:46:44.409Z"
     },
     "https://www.alibabacloud.com/help/en/model-studio/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 902,
-      "checkedAt": "2026-12-14T19:29:53.892Z"
+      "latencyMs": 774,
+      "checkedAt": "2026-12-21T10:46:44.579Z"
     },
     "https://www.promptingguide.ai/zh": {
       "ok": true,
       "status": 200,
-      "latencyMs": 169,
-      "checkedAt": "2026-12-14T19:29:53.160Z"
+      "latencyMs": 124,
+      "checkedAt": "2026-12-21T10:46:43.962Z"
     },
     "https://www.pulumi.com/docs/ai/mcp-server/": {
       "ok": true,
       "status": 200,
-      "latencyMs": 332,
-      "checkedAt": "2026-12-14T19:29:53.367Z"
+      "latencyMs": 240,
+      "checkedAt": "2026-12-21T10:46:44.107Z"
     }
   }
 }
