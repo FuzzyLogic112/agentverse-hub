@@ -115,9 +115,11 @@
   const appState = { type: "all", industry: "all", requirements: new Set(), query: "", sort: "editor", visible: 10 };
   const healthIndex = new Map();
   let healthData = null;
-  let savedIds = new Set(JSON.parse(localStorage.getItem("agentverse-saved") || "[]"));
-  let compareIds = JSON.parse(localStorage.getItem("agentverse-compare-v2") || "[]").slice(0, 3);
-  let savedStacks = JSON.parse(localStorage.getItem("agentverse-stacks-v2") || "[]");
+  const validIds = new Set(resources.map((resource) => resource.id));
+  const readIds = (key) => new Set(readLocalList(key).filter((id) => validIds.has(id)));
+  const savedIds = readIds("agentverse-saved");
+  let compareIds = [...readIds("agentverse-compare-v2")].slice(0, 3);
+  const sessionOnly = "浏览器无法保存，本次修改仅在当前页面有效";
   let activeStack = null;
   let searchItems = [];
   let searchIndex = 0;
@@ -263,11 +265,11 @@
 
   function toggleSaveV2(id) {
     if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
-    localStorage.setItem("agentverse-saved", JSON.stringify([...savedIds]));
+    const persisted = saveLocalList("agentverse-saved", [...savedIds]);
     updateSavedCount();
     renderResources(false);
     renderSavedDialog();
-    toast(savedIds.has(id) ? "已加入收藏" : "已移出收藏");
+    toast(!persisted ? sessionOnly : savedIds.has(id) ? "已加入收藏" : "已移出收藏");
   }
 
   function updateSavedCount() { one("#saved-count").textContent = savedIds.size; }
@@ -276,7 +278,7 @@
     if (compareIds.includes(id)) compareIds = compareIds.filter((item) => item !== id);
     else if (compareIds.length >= 3) { toast("对比台最多保留 3 项"); return; }
     else compareIds.push(id);
-    localStorage.setItem("agentverse-compare-v2", JSON.stringify(compareIds));
+    if (!saveLocalList("agentverse-compare-v2", compareIds)) toast(sessionOnly);
     renderCompareDock();
     renderResources(false);
   }
@@ -342,6 +344,16 @@
     automation: { title: "重复办公自动化栈", types: ["mcp", "agent", "workflow", "infra"], industry: "办公效率", func: "自动化编排", reason: ["连接业务系统", "理解任务并做决策", "管理触发与异常分支", "稳定承载模型与路由"] },
   };
 
+  let savedStacks = readLocalList("agentverse-stacks-v2").filter((stack) => {
+    if (!stack || !Object.hasOwn(goalConfig, stack.goal)) return false;
+    const config = goalConfig[stack.goal];
+    return typeof stack.id === "string" && /^\d+$/.test(stack.id) &&
+      ["terminal", "browser", "python", "selfhost"].includes(stack.platform) &&
+      Number.isFinite(stack.match) && Number.isFinite(Date.parse(stack.createdAt)) &&
+      Array.isArray(stack.resources) && stack.resources.length === config.types.length &&
+      stack.resources.every((id, i) => resourceById(id)?.type === config.types[i]);
+  }).map((stack) => ({ ...stack, title: goalConfig[stack.goal].title })).slice(0, 8);
+
   function candidateScore(resource, config, platform, constraints) {
     const info = profile(resource);
     let score = Math.round(info.score * .35);
@@ -391,9 +403,9 @@
   function saveActiveStack() {
     if (!activeStack) return;
     savedStacks = [activeStack, ...savedStacks.filter((stack) => stack.id !== activeStack.id)].slice(0, 8);
-    localStorage.setItem("agentverse-stacks-v2", JSON.stringify(savedStacks));
+    const persisted = saveLocalList("agentverse-stacks-v2", savedStacks);
     renderSavedStacks();
-    toast("技术栈已保存在当前浏览器");
+    toast(persisted ? "技术栈已保存在当前浏览器" : sessionOnly);
   }
 
   function renderSavedStacks() {
@@ -540,7 +552,12 @@
     one("#compare-dock").addEventListener("click", (event) => {
       const remove = event.target.closest("[data-remove-compare]"); if (remove) toggleCompare(remove.dataset.removeCompare);
     });
-    one("#clear-compare").addEventListener("click", () => { compareIds = []; localStorage.setItem("agentverse-compare-v2", "[]"); renderCompareDock(); renderResources(false); });
+    one("#clear-compare").addEventListener("click", () => {
+      compareIds = [];
+      if (!saveLocalList("agentverse-compare-v2", compareIds)) toast(sessionOnly);
+      renderCompareDock();
+      renderResources(false);
+    });
     one("#open-compare").addEventListener("click", () => { renderCompareTable(); openDialog("compare-dialog"); });
 
     one("#stack-form").addEventListener("submit", (event) => {
