@@ -300,7 +300,26 @@ const rankSets = {
 
 const typeNames = { skill: "Skills", prompt: "提示词", mcp: "MCP", cli: "CLI", agent: "智能体", workflow: "工作流" };
 const state = { type: "all", industry: "all", func: "all", query: "", visible: 9, view: "grid", selectedFlow: "content" };
-let saved = new Set(JSON.parse(localStorage.getItem("agentverse-saved") || "[]"));
+// A damaged list or blocked storage must not prevent the catalogue loading.
+function readLocalList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalList(key, values) {
+  try {
+    localStorage.setItem(key, JSON.stringify(values));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let saved = new Set(readLocalList("agentverse-saved"));
 let commandIndex = 0;
 let commandItems = [];
 
@@ -401,7 +420,7 @@ function showDetail(id) {
 
 function toggleSave(id) {
   if (saved.has(id)) saved.delete(id); else saved.add(id);
-  localStorage.setItem("agentverse-saved", JSON.stringify([...saved]));
+  saveLocalList("agentverse-saved", [...saved]);
   renderResources({ preserve: true });
   if ($("#resource-dialog").open) showDetail(id);
   showToast(saved.has(id) ? "已加入收藏" : "已取消收藏");
